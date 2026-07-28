@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meta Ads for Realtors | Real Estate Lead Generation</title>
+<meta name="description" content="Meta ads for realtors. Every seller lead answered in under 60 seconds, qualified against five written criteria, and booked on your calendar. You only pay for listing appointments that are actually held." />
+<meta name="theme-color" content="#04060d" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  --color-ink: #04060d;
+  --color-ink-2: #070b18;
+  --color-navy-950: #050a1c;
+  --color-navy-900: #071026;
+  --color-navy-800: #0a1734;
+  --color-navy-700: #0e2049;
+  --color-navy-600: #142c63;
+  --color-brand-600: #1d4ed8;
+  --color-brand-500: #2f6bff;
+  --color-brand-400: #5c8dff;
+  --color-brand-300: #93b4ff;
+  --color-mist: #94a3c4;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility container-page {
+  width: 100%; margin-inline: auto; max-width: 80rem; padding-inline: 1.25rem;
+  @media (width >= 640px) { padding-inline: 2rem; }
+  @media (width >= 1024px) { padding-inline: 2.5rem; }
+}
+/* PERF: no backdrop-filter here. Applying it to 80+ cards forced the compositor
+   to re-blur the page behind each one every frame. Real blur is opt-in below. */
+@utility glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / .07), rgb(255 255 255 / .02));
+  border: 1px solid rgb(255 255 255 / .09);
+}
+@utility glass-soft {
+  background: linear-gradient(160deg, rgb(255 255 255 / .045), rgb(255 255 255 / .012));
+  border: 1px solid rgb(255 255 255 / .07);
+}
+/* Only for surfaces sitting on top of scrolling content. Keep this rare. */
+@utility glass-blur {
+  backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+@utility text-gradient {
+  background: linear-gradient(100deg,#fff 0%,#cbdcff 40%,#5c8dff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility text-gradient-blue {
+  background: linear-gradient(100deg,#93b4ff 0%,#2f6bff 60%,#1d4ed8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+@layer base {
+  * { border-color: rgb(255 255 255 / .08); }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: var(--color-ink); color:#fff; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing:-.035em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brand-500); color:#fff; }
+  :focus-visible { outline:2px solid var(--color-brand-400); outline-offset:3px; border-radius:4px; }
+}
+</style>
+<style>
+/* Visible by default; only hidden for animation once JS is confirmed running. */
+.reveal{opacity:1;transform:none}
+html[data-js="true"] .reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+html[data-js="true"] .reveal[data-visible="true"]{opacity:1;transform:none}
+@keyframes float-slow{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
+@keyframes pulse-ring{0%{transform:scale(.85);opacity:.7}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+@keyframes sheen{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+@keyframes grow-bar{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
+@keyframes aurora{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.55}33%{transform:translate3d(4%,-3%,0) scale(1.08);opacity:.75}66%{transform:translate3d(-3%,3%,0) scale(.96);opacity:.5}}
+.animate-float-slow{animation:float-slow 7s ease-in-out infinite}
+.animate-aurora{animation:aurora 18s ease-in-out infinite}
+.pulse-dot::after{content:"";position:absolute;inset:0;border-radius:9999px;background:currentColor;animation:pulse-ring 2.4s cubic-bezier(.4,0,.2,1) infinite}
+.sheen{position:relative;overflow:hidden}
+.sheen::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.16),transparent);transform:translateX(-120%);pointer-events:none}
+.sheen:hover::after{animation:sheen .9s ease-out}
+.bar-grow{transform-origin:bottom;animation:grow-bar 1s cubic-bezier(.16,1,.3,1) both}
+.card-spot{position:relative;isolation:isolate;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .4s}
+.card-spot::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(420px circle at 50% 0%,rgb(92 141 255/.55),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;z-index:-1}
+.card-spot:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgb(0 0 0/.9)}
+.card-spot:hover::before{opacity:1}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.16,1,.3,1)}
+.acc-panel[data-open="true"]{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.grid-lines{background-image:linear-gradient(to right,rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(to bottom,rgb(255 255 255/.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
+.noise{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");opacity:.035}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.reveal,html[data-js="true"] .reveal{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body class="bg-ink text-white">
+<script>document.documentElement.setAttribute('data-js','true')</script>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-brand-500 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 py-4 transition-all duration-500">
+  <div class="container-page">
+    <nav id="navbar" aria-label="Primary" class="flex items-center justify-between rounded-2xl border border-transparent px-4 py-2.5 transition-all duration-500 sm:px-5">
+      <a href="#top" class="group flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 shadow-[0_8px_24px_-8px_rgba(47,107,255,.9)] transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 text-white" fill="none" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-[.95rem] font-bold tracking-[.02em]">AdilStudios</span>
+          <span class="mt-0.5 text-[.55rem] font-medium tracking-[.22em] text-brand-300/80">LISTING ENGINE</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-1 lg:flex">
+        <li><a href="#who-its-for" class="rounded-full px-3.5 py-2 text-[.86rem] font-medium text-white/60 transition-colors hover:bg-white/6 hover:text-white">Who it&rsquo;s for</a></li>
+        <li><a href="#system" class="rounded-full px-3.5 py-2 text-[.86rem] font-medium text-white/60 transition-colors hover:bg-white/6 hover:text-white">The system</a></li>
+        <li><a href="#included" class="rounded-full px-3.5 py-2 text-[.86rem] font-medium text-white/60 transition-colors hover:bg-white/6 hover:text-white">Included</a></li>
+        <li><a href="#results" class="rounded-full px-3.5 py-2 text-[.86rem] font-medium text-white/60 transition-colors hover:bg-white/6 hover:text-white">Results</a></li>
+        <li><a href="#pricing" class="rounded-full px-3.5 py-2 text-[.86rem] font-medium text-white/60 transition-colors hover:bg-white/6 hover:text-white">Pricing</a></li>
+        <li><a href="#faq" class="rounded-full px-3.5 py-2 text-[.86rem] font-medium text-white/60 transition-colors hover:bg-white/6 hover:text-white">FAQ</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="sheen hidden items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-5 py-2.5 text-sm font-semibold shadow-[0_18px_45px_-16px_rgba(47,107,255,.85)] transition-all hover:-translate-y-0.5 sm:inline-flex">Book My Free Strategy Call</a>
+        <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="glass flex h-10 w-10 items-center justify-center rounded-xl lg:hidden">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="mobile-menu" hidden class="container-page lg:hidden">
+    <div class="glass glass-blur mt-2.5 rounded-2xl p-3">
+      <ul class="space-y-0.5">
+        <li><a href="#who-its-for" class="block rounded-xl px-4 py-3 font-medium text-white/75 hover:bg-white/6 hover:text-white">Who it&rsquo;s for</a></li>
+        <li><a href="#system" class="block rounded-xl px-4 py-3 font-medium text-white/75 hover:bg-white/6 hover:text-white">The system</a></li>
+        <li><a href="#included" class="block rounded-xl px-4 py-3 font-medium text-white/75 hover:bg-white/6 hover:text-white">Included</a></li>
+        <li><a href="#results" class="block rounded-xl px-4 py-3 font-medium text-white/75 hover:bg-white/6 hover:text-white">Results</a></li>
+        <li><a href="#pricing" class="block rounded-xl px-4 py-3 font-medium text-white/75 hover:bg-white/6 hover:text-white">Pricing</a></li>
+        <li><a href="#faq" class="block rounded-xl px-4 py-3 font-medium text-white/75 hover:bg-white/6 hover:text-white">FAQ</a></li>
+      </ul>
+      <div class="mt-3">
+        <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="block rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-6 py-3.5 text-center font-semibold">Book My Free Strategy Call</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-20">
+    <div class="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,#0d1c46_0%,#060b1a_45%,#04060d_100%)]"></div>
+    <div class="grid-lines absolute inset-0"></div>
+    <div class="animate-aurora absolute -top-40 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(47,107,255,.30),transparent_65%)] blur-3xl"></div>
+    <div class="absolute top-24 -right-32 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.14),transparent_65%)] blur-3xl"></div>
+    <div class="noise absolute inset-0"></div>
+  </div>
+
+  <div class="container-page">
+    <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
+      <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-[.72rem] font-medium text-white/70 sm:text-[.8rem]">
+        <span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>
+        Built only for listing-focused real estate agents
+        <span class="hidden h-3 w-px bg-white/15 sm:block"></span>
+        <span class="hidden text-white/45 sm:block">Nationwide, United States</span>
+      </p>
+
+      <h1 class="reveal mt-7 text-[2.35rem] leading-[1.03] font-semibold tracking-[-.04em] sm:text-[3.4rem] lg:text-[4.15rem]" style="transition-delay:80ms">
+        Qualified listing appointments on your calendar.<br class="hidden sm:block" />
+        <span class="text-gradient-blue">You only pay for the ones that actually happen.</span>
+      </h1>
+
+      <p class="reveal mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:mt-7 sm:text-[1.15rem]" style="transition-delay:150ms">
+        Meta ads bring the seller in. Our system answers them in under 60 seconds, qualifies them against five written criteria, and books them straight into your calendar. Unqualified leads are free. No-shows are free.
+      </p>
+
+      <div class="reveal mt-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-3.5" style="transition-delay:220ms">
+        <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="sheen group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-7 py-4 font-semibold shadow-[0_18px_45px_-16px_rgba(47,107,255,.85)] transition-all hover:-translate-y-0.5 sm:w-auto sm:px-9 sm:py-[1.15rem] sm:text-[1.05rem]">
+          Book My Free Growth Strategy Call
+          <svg viewBox="0 0 20 20" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+        <a href="#system" class="glass inline-flex w-full items-center justify-center rounded-full px-7 py-4 font-semibold text-white/90 transition-all hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto sm:px-9 sm:py-[1.15rem] sm:text-[1.05rem]">See How It Works</a>
+      </div>
+
+      <p class="reveal mt-5 text-[.82rem] text-white/40" style="transition-delay:280ms">30-minute call &middot; No pitch deck &middot; If it is not a fit, I will say so on the call</p>
+    </div>
+
+    <ul class="reveal mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4" style="transition-delay:340ms">
+      <li class="glass-soft card-spot flex items-start gap-3 rounded-2xl px-4 py-3.5">
+        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg></span>
+        <span><span class="block text-[.85rem] font-semibold">Live in 14 days</span><span class="mt-0.5 block text-[.75rem] text-white/45">or your setup fee is refunded</span></span>
+      </li>
+      <li class="glass-soft card-spot flex items-start gap-3 rounded-2xl px-4 py-3.5">
+        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+        <span><span class="block text-[.85rem] font-semibold">Under 60-second response</span><span class="mt-0.5 block text-[.75rem] text-white/45">or that month is free</span></span>
+      </li>
+      <li class="glass-soft card-spot flex items-start gap-3 rounded-2xl px-4 py-3.5">
+        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 7.9 7 9 4.1-1.1 7-4.8 7-9V6l-7-3Z"/></svg></span>
+        <span><span class="block text-[.85rem] font-semibold">Meta housing-compliant</span><span class="mt-0.5 block text-[.75rem] text-white/45">Special Ad Category, done right</span></span>
+      </li>
+      <li class="glass-soft card-spot flex items-start gap-3 rounded-2xl px-4 py-3.5">
+        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-500/12 text-brand-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+        <span><span class="block text-[.85rem] font-semibold">You own everything</span><span class="mt-0.5 block text-[.75rem] text-white/45">ad account, CRM, leads, automations</span></span>
+      </li>
+    </ul>
+
+    <!-- DASHBOARD -->
+    <div class="reveal relative mt-16 sm:mt-20" style="transition-delay:200ms">
+      <div aria-hidden="true" class="absolute -inset-x-10 -top-16 -bottom-10 -z-10 rounded-[3rem] bg-[radial-gradient(60%_50%_at_50%_20%,rgba(47,107,255,.42),transparent_70%)] blur-2xl"></div>
+
+      <div class="glass relative rounded-[1.5rem] p-2 shadow-[0_32px_80px_-32px_rgba(0,0,0,.85)] sm:rounded-[1.85rem] sm:p-2.5">
+        <div class="relative overflow-hidden rounded-[1.15rem] bg-gradient-to-b from-navy-900/95 to-ink/95 sm:rounded-[1.4rem]">
+
+          <div class="flex items-center justify-between gap-3 border-b border-white/6 px-4 py-3 sm:px-5">
+            <div class="flex items-center gap-2.5">
+              <span class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-white/12"></span><span class="h-2.5 w-2.5 rounded-full bg-white/12"></span><span class="h-2.5 w-2.5 rounded-full bg-white/12"></span></span>
+              <p class="hidden text-xs font-medium text-white/55 sm:block">Listing Engine &mdash; Live Pipeline</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="hidden items-center gap-1.5 rounded-full border border-white/8 bg-white/[.03] px-2.5 py-1 text-[.65rem] text-white/50 sm:inline-flex">Your service area</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/8 px-2.5 py-1 text-[.65rem] font-medium text-emerald-300">
+                <span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400"></span></span>Live
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 p-3.5 sm:gap-3 sm:p-5 lg:grid-cols-4">
+            <div class="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/[.025] p-3.5 transition-colors hover:border-white/16 hover:bg-white/[.05] sm:p-4">
+              <div class="flex items-start justify-between gap-2"><p class="text-[.62rem] font-medium tracking-[.1em] text-white/45 uppercase sm:text-[.68rem]">Incoming Leads</p><span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-400"></span></div>
+              <p class="mt-2.5 font-display text-[1.6rem] leading-none font-semibold tabular-nums sm:text-[2rem]"><span class="counter" data-to="52">0</span></p>
+              <p class="mt-1.5 text-[.65rem] text-white/40 sm:text-[.72rem]">+18% vs last 30d</p>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/[.025] p-3.5 transition-colors hover:border-white/16 hover:bg-white/[.05] sm:p-4">
+              <div class="flex items-start justify-between gap-2"><p class="text-[.62rem] font-medium tracking-[.1em] text-white/45 uppercase sm:text-[.68rem]">Cost Per Lead</p><span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-400"></span></div>
+              <p class="mt-2.5 font-display text-[1.6rem] leading-none font-semibold tabular-nums sm:text-[2rem]">$<span class="counter" data-to="38">0</span></p>
+              <p class="mt-1.5 text-[.65rem] text-white/40 sm:text-[.72rem]">&minus;$11 vs last 30d</p>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/[.025] p-3.5 transition-colors hover:border-white/16 hover:bg-white/[.05] sm:p-4">
+              <div class="flex items-start justify-between gap-2"><p class="text-[.62rem] font-medium tracking-[.1em] text-white/45 uppercase sm:text-[.68rem]">Appointments Booked</p><span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-400"></span></div>
+              <p class="mt-2.5 font-display text-[1.6rem] leading-none font-semibold tabular-nums sm:text-[2rem]"><span class="counter" data-to="11">0</span></p>
+              <p class="mt-1.5 text-[.65rem] text-white/40 sm:text-[.72rem]">9 held &middot; 2 upcoming</p>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/[.025] p-3.5 transition-colors hover:border-white/16 hover:bg-white/[.05] sm:p-4">
+              <div class="flex items-start justify-between gap-2"><p class="text-[.62rem] font-medium tracking-[.1em] text-white/45 uppercase sm:text-[.68rem]">Median First Response</p><span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-emerald-400"></span></div>
+              <p class="mt-2.5 font-display text-[1.6rem] leading-none font-semibold tabular-nums sm:text-[2rem]"><span class="counter" data-to="41">0</span>s</p>
+              <p class="mt-1.5 text-[.65rem] text-white/40 sm:text-[.72rem]">Under 60s target</p>
+            </div>
+          </div>
+
+          <div class="grid gap-3 px-3.5 pb-3.5 sm:gap-4 sm:px-5 sm:pb-5 lg:grid-cols-5">
+            <div class="rounded-2xl border border-white/8 bg-white/[.02] p-4 lg:col-span-3">
+              <div class="flex items-baseline justify-between gap-3"><p class="text-[.7rem] font-medium tracking-[.09em] text-white/50 uppercase">Seller leads</p><p class="text-[.68rem] text-white/35">Last 12 weeks</p></div>
+              <div id="hero-chart" class="mt-4 flex h-24 items-end gap-[3px] sm:h-28 sm:gap-1.5"></div>
+              <div class="mt-3 flex items-center justify-between border-t border-white/6 pt-3">
+                <span class="text-[.68rem] text-white/40">Week 1</span>
+                <span class="inline-flex items-center gap-1.5 text-[.7rem] font-medium text-emerald-300">
+                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 9.5 11l4 4L21 7.5"/><path d="M15 7.5h6v6"/></svg>+159% since launch
+                </span>
+                <span class="text-[.68rem] text-white/40">Week 12</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-white/8 bg-white/[.02] p-4 lg:col-span-2">
+              <p class="text-[.7rem] font-medium tracking-[.09em] text-white/50 uppercase">Follow-Up Status</p>
+              <div class="mt-4 space-y-3.5">
+                <div><div class="flex items-baseline justify-between gap-2"><span class="text-[.72rem] text-white/60">SMS sent within 60s</span><span class="font-display text-[.8rem] font-semibold tabular-nums">100%</span></div><div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/8"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300" style="width:100%"></div></div></div>
+                <div><div class="flex items-baseline justify-between gap-2"><span class="text-[.72rem] text-white/60">Leads in active sequence</span><span class="font-display text-[.8rem] font-semibold tabular-nums">78%</span></div><div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/8"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300" style="width:78%"></div></div></div>
+                <div><div class="flex items-baseline justify-between gap-2"><span class="text-[.72rem] text-white/60">Qualified &rarr; booked</span><span class="font-display text-[.8rem] font-semibold tabular-nums">34%</span></div><div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/8"><div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300" style="width:34%"></div></div></div>
+              </div>
+              <div class="mt-4 flex items-center gap-2 rounded-xl border border-brand-400/18 bg-brand-500/8 px-3 py-2.5">
+                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-brand-300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+                <p class="text-[.7rem] leading-snug text-white/70">Every lead texted in <span class="font-semibold text-white">under 60s</span>, 24/7</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-white/6 px-3.5 py-3.5 sm:px-5 sm:py-4">
+            <div class="mb-3 flex items-center justify-between"><p class="text-[.7rem] font-medium tracking-[.09em] text-white/50 uppercase">Incoming leads</p><p class="text-[.68rem] text-white/35">Auto-qualified</p></div>
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-3 rounded-xl border border-white/6 bg-white/[.02] px-3 py-2.5 transition-colors hover:border-white/12 hover:bg-white/[.045]">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500/25 to-brand-600/10 text-[.62rem] font-semibold text-brand-200">A</span>
+                <div class="min-w-0 flex-1"><p class="truncate text-[.78rem] font-medium text-white/85">M. Alvarez</p><p class="truncate text-[.68rem] text-white/40">Owner &middot; 3BR single-family</p></div>
+                <span class="hidden text-[.66rem] text-white/35 sm:block">Thu 4:30 PM</span>
+                <span class="shrink-0 rounded-full bg-emerald-400/12 px-2.5 py-1 text-[.62rem] font-semibold text-emerald-300 ring-1 ring-emerald-400/25 ring-inset">Booked</span>
+              </li>
+              <li class="flex items-center gap-3 rounded-xl border border-white/6 bg-white/[.02] px-3 py-2.5 transition-colors hover:border-white/12 hover:bg-white/[.045]">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500/25 to-brand-600/10 text-[.62rem] font-semibold text-brand-200">W</span>
+                <div class="min-w-0 flex-1"><p class="truncate text-[.78rem] font-medium text-white/85">D. Whitfield</p><p class="truncate text-[.68rem] text-white/40">Owner &middot; 2BR townhome</p></div>
+                <span class="hidden text-[.66rem] text-white/35 sm:block">Owner &middot; 0&ndash;6 mo</span>
+                <span class="shrink-0 rounded-full bg-brand-500/15 px-2.5 py-1 text-[.62rem] font-semibold text-brand-300 ring-1 ring-brand-400/25 ring-inset">Qualified</span>
+              </li>
+              <li class="flex items-center gap-3 rounded-xl border border-white/6 bg-white/[.02] px-3 py-2.5 transition-colors hover:border-white/12 hover:bg-white/[.045]">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500/25 to-brand-600/10 text-[.62rem] font-semibold text-brand-200">O</span>
+                <div class="min-w-0 flex-1"><p class="truncate text-[.78rem] font-medium text-white/85">R. Okafor</p><p class="truncate text-[.68rem] text-white/40">Owner &middot; 4BR single-family</p></div>
+                <span class="hidden text-[.66rem] text-white/35 sm:block">Awaiting reply</span>
+                <span class="shrink-0 rounded-full bg-amber-400/12 px-2.5 py-1 text-[.62rem] font-semibold text-amber-300 ring-1 ring-amber-400/25 ring-inset">Texted</span>
+              </li>
+              <li class="flex items-center gap-3 rounded-xl border border-white/6 bg-white/[.02] px-3 py-2.5 transition-colors hover:border-white/12 hover:bg-white/[.045]">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500/25 to-brand-600/10 text-[.62rem] font-semibold text-brand-200">B</span>
+                <div class="min-w-0 flex-1"><p class="truncate text-[.78rem] font-medium text-white/85">S. Brennan</p><p class="truncate text-[.68rem] text-white/40">Owner &middot; 2BR condo</p></div>
+                <span class="hidden text-[.66rem] text-white/35 sm:block">12-month timeline</span>
+                <span class="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-[.62rem] font-semibold text-white/60 ring-1 ring-white/12 ring-inset">Nurture</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="animate-float-slow glass absolute -top-4 -right-2 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:-right-6 lg:flex">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-400/12 text-emerald-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <div><p class="text-[.7rem] font-semibold">Appointment held</p><p class="text-[.64rem] text-white/45">Owner &middot; 3BR listing</p></div>
+      </div>
+      <div class="animate-float-slow glass absolute -bottom-5 -left-2 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 sm:-left-6 lg:flex" style="animation-delay:1.8s">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg></span>
+        <div><p class="font-display text-[.9rem] font-semibold tabular-nums">00:00:41</p><p class="text-[.64rem] text-white/45">Median first response</p></div>
+      </div>
+
+      <p class="mt-4 text-center text-[.68rem] text-white/25">Illustrative dashboard. Real client reporting is published from month one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO THIS IS FOR ============ -->
+<section id="who-its-for" class="border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>Fit check</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">Built for one type of business. Yours.</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">This is not a marketing agency that also takes real estate clients. Real estate is the entire practice &mdash; which is why the compliance, the creative and the follow-up scripts already exist before you sign anything.</p>
+    </div>
+
+    <ul class="mt-14 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="reveal glass-soft card-spot group h-full rounded-3xl p-6 sm:p-7">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/22 to-brand-600/8 text-brand-300 ring-1 ring-brand-400/15 transition-transform duration-500 group-hover:scale-110"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div class="mt-5 flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><h3 class="font-display text-[1.15rem] font-semibold">Realtors</h3></div>
+        <p class="mt-3 text-[.9rem] leading-relaxed text-white/50">Doing at least a few transactions a year and ready to shift the mix toward listings instead of chasing buyer-side commission that is no longer guaranteed.</p>
+      </li>
+      <li class="reveal glass-soft card-spot group h-full rounded-3xl p-6 sm:p-7" style="transition-delay:70ms">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/22 to-brand-600/8 text-brand-300 ring-1 ring-brand-400/15 transition-transform duration-500 group-hover:scale-110"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.8V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.8"/><path d="M10 20v-5h4v5"/></svg></span>
+        <div class="mt-5 flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><h3 class="font-display text-[1.15rem] font-semibold">Listing Agents</h3></div>
+        <p class="mt-3 text-[.9rem] leading-relaxed text-white/50">You already know how to run a listing presentation. You just need qualified homeowners sitting in front of you more than twice a month.</p>
+      </li>
+      <li class="reveal glass-soft card-spot group h-full rounded-3xl p-6 sm:p-7" style="transition-delay:140ms">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/22 to-brand-600/8 text-brand-300 ring-1 ring-brand-400/15 transition-transform duration-500 group-hover:scale-110"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5a5.6 5.6 0 0 1 11 0"/><path d="M16 5.4a3.4 3.4 0 0 1 0 6.6M17.5 15a5.6 5.6 0 0 1 3 4.5"/></svg></span>
+        <div class="mt-5 flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><h3 class="font-display text-[1.15rem] font-semibold">Buyer Agents</h3></div>
+        <p class="mt-3 text-[.9rem] leading-relaxed text-white/50">Buyer leads still come through the funnel and still get answered in 60 seconds &mdash; they just are not what you are billed on.</p>
+      </li>
+      <li class="reveal glass-soft card-spot group h-full rounded-3xl p-6 sm:p-7" style="transition-delay:210ms">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/22 to-brand-600/8 text-brand-300 ring-1 ring-brand-400/15 transition-transform duration-500 group-hover:scale-110"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="6" height="8" rx="1.6"/><rect x="15" y="12" width="6" height="8" rx="1.6"/><rect x="9" y="4" width="6" height="8" rx="1.6"/><path d="M12 12v2M6 12v-1a2 2 0 0 1 2-2M18 12v-1a2 2 0 0 0-2-2"/></svg></span>
+        <div class="mt-5 flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><h3 class="font-display text-[1.15rem] font-semibold">Small or Large Teams</h3></div>
+        <p class="mt-3 text-[.9rem] leading-relaxed text-white/50">Round-robin routing, per-agent calendars and a shared pipeline view, built into the CRM your team already logs into.</p>
+      </li>
+    </ul>
+
+    <div class="reveal mt-5 overflow-hidden rounded-3xl border border-brand-400/15 bg-gradient-to-br from-brand-600/12 via-navy-800/40 to-transparent p-6 sm:p-9">
+      <h3 class="font-display text-[1.05rem] font-semibold sm:text-[1.2rem]">You are a fit if all four of these are true</h3>
+      <ul class="mt-5 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
+        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-300 ring-1 ring-brand-400/25"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="text-[.92rem] leading-relaxed text-white/65">You have bought leads before &mdash; Zillow, portals, a &ldquo;lead gen guy&rdquo; &mdash; and got names, not appointments.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-300 ring-1 ring-brand-400/25"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="text-[.92rem] leading-relaxed text-white/65">You know your follow-up is inconsistent, and you know that is where the money is leaking.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-300 ring-1 ring-brand-400/25"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="text-[.92rem] leading-relaxed text-white/65">You have $1,500+/month for ad spend, paid directly to Meta from your own card.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-300 ring-1 ring-brand-400/25"><svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="text-[.92rem] leading-relaxed text-white/65">You are willing to actually show up to the appointments the system books.</span></li>
+      </ul>
+    </div>
+
+    <div class="mt-20 sm:mt-24">
+      <div class="reveal flex flex-col items-center gap-3 text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-red-400/18 bg-red-500/8 px-4 py-1.5 text-[.7rem] font-semibold tracking-[.16em] text-red-300/90 uppercase">Honest disqualification</span>
+        <h3 class="font-display text-[1.75rem] leading-tight font-semibold sm:text-[2.35rem]">This is NOT for&hellip;</h3>
+        <p class="max-w-xl text-[.98rem] leading-relaxed text-white/45">Turning down the wrong client is cheaper for both of us than a refund conversation in month three.</p>
+      </div>
+
+      <ul id="notfor" class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem" class="relative border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_50%_0%,rgba(29,78,216,.10),transparent_70%)]"></div>
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>The real problem</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">Most agents do not lose deals because they are short on leads. <span class="text-gradient-blue">They lose them in the first hour.</span></h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">You already have leads sitting in a CRM, a Facebook inbox and a portal notification you never opened. The gap between &ldquo;inquiry received&rdquo; and &ldquo;human responds&rdquo; is where your commission quietly disappears.</p>
+    </div>
+
+    <ul class="mt-14 grid gap-4 sm:mt-16 md:grid-cols-3">
+      <li class="reveal glass card-spot h-full rounded-3xl p-7 text-center sm:p-8">
+        <p class="font-display text-[3.1rem] leading-none font-bold sm:text-[3.6rem]"><span class="text-gradient"><span class="counter" data-to="15">0</span>hrs</span></p>
+        <p class="mx-auto mt-4 max-w-[20rem] text-[.95rem] leading-snug font-medium text-white/75">Average broker response time to an inbound inquiry</p>
+        <p class="mt-3.5 border-t border-white/8 pt-3.5 text-[.72rem] leading-snug text-white/35">WAV Group / Weichert broker study, 384 US brokers</p>
+      </li>
+      <li class="reveal glass card-spot h-full rounded-3xl p-7 text-center sm:p-8" style="transition-delay:90ms">
+        <p class="font-display text-[3.1rem] leading-none font-bold sm:text-[3.6rem]"><span class="text-gradient"><span class="counter" data-to="48">0</span>%</span></p>
+        <p class="mx-auto mt-4 max-w-[20rem] text-[.95rem] leading-snug font-medium text-white/75">Of inquiries that never received any response at all</p>
+        <p class="mt-3.5 border-t border-white/8 pt-3.5 text-[.72rem] leading-snug text-white/35">WAV Group / Weichert broker study</p>
+      </li>
+      <li class="reveal glass card-spot h-full rounded-3xl p-7 text-center sm:p-8" style="transition-delay:180ms">
+        <p class="font-display text-[3.1rem] leading-none font-bold sm:text-[3.6rem]"><span class="text-gradient"><span class="counter" data-to="21">0</span>x</span></p>
+        <p class="mx-auto mt-4 max-w-[20rem] text-[.95rem] leading-snug font-medium text-white/75">More likely to qualify a lead contacted in 5 minutes vs 30</p>
+        <p class="mt-3.5 border-t border-white/8 pt-3.5 text-[.72rem] leading-snug text-white/35">Oldroyd, MIT / InsideSales Lead Response Study</p>
+      </li>
+    </ul>
+
+    <p class="reveal mx-auto mt-10 max-w-2xl text-center font-display text-[1.15rem] leading-snug font-medium text-white/80 sm:text-[1.4rem]">The agents winning right now are not the ones spending the most. <span class="text-gradient-blue">They are the ones who answer first.</span></p>
+
+    <ul id="pains" class="mt-16 grid gap-3.5 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3"></ul>
+
+    <div class="reveal mt-14 rounded-3xl border border-white/8 bg-gradient-to-br from-navy-800/50 to-transparent p-7 sm:p-10">
+      <p class="text-[1rem] leading-relaxed text-white/65 sm:text-[1.08rem]">Meanwhile the ground shifted. Buyer-side compensation is no longer a given. <span class="font-medium text-white">Listings are the durable asset now</span> &mdash; and every agent in your market figured that out at the same time. Seller leads got more expensive and more contested. Which means the margin is no longer in buying leads. It is in what happens in the sixty seconds after one arrives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPONSE TEST ============ -->
+<section id="response-test" class="relative py-20 sm:py-28">
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-[2rem] border border-brand-400/18 sm:rounded-[2.5rem]">
+      <div aria-hidden="true" class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-navy-800 via-navy-950 to-ink"></div>
+        <div class="absolute -top-32 -left-20 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(47,107,255,.35),transparent_65%)] blur-3xl"></div>
+        <div class="noise absolute inset-0"></div>
+      </div>
+
+      <div class="grid gap-10 p-7 sm:p-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:p-16">
+        <div>
+          <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>What happens before the call</span>
+          <h2 class="reveal mt-6 text-[1.9rem] leading-[1.1] font-semibold sm:text-[2.6rem]" style="transition-delay:70ms">I would rather test your funnel than pitch you.</h2>
+          <div class="mt-6 space-y-4">
+            <p class="reveal text-[.98rem] leading-relaxed text-white/60 sm:text-[1.05rem]" style="transition-delay:120ms">Do not take those statistics on faith. Once you book, and before we speak, I submit a real inquiry through your website, your Facebook page or your portal profile. I log the timestamp. I log when &mdash; or whether &mdash; someone gets back to me. Then I show you the receipts on the call.</p>
+            <p class="reveal text-[.98rem] leading-relaxed text-white/60 sm:text-[1.05rem]" style="transition-delay:180ms">If you responded in under five minutes, I will tell you that honestly, and you probably do not need me.</p>
+            <p class="reveal text-[.98rem] leading-relaxed text-white/60 sm:text-[1.05rem]" style="transition-delay:240ms">If you did not, that is the entire pitch, and I did not have to say a word.</p>
+          </div>
+          <div class="reveal mt-8" style="transition-delay:320ms">
+            <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="sheen group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-7 py-4 font-semibold shadow-[0_18px_45px_-16px_rgba(47,107,255,.85)] transition-all hover:-translate-y-0.5 sm:px-9 sm:py-[1.15rem] sm:text-[1.05rem]">Book My Free Strategy Call<svg viewBox="0 0 20 20" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          </div>
+          <p class="reveal mt-4 text-[.82rem] text-white/40" style="transition-delay:370ms">The audit is done before we speak, and it is yours either way &mdash; even if the answer is that you do not need me.</p>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="reveal glass card-spot flex items-start gap-4 rounded-2xl p-5"><span class="font-display shrink-0 text-[.85rem] font-bold tracking-wider text-brand-400/70">01</span><div><h3 class="text-[.98rem] font-semibold">I submit a real inquiry</h3><p class="mt-1.5 text-[.86rem] leading-relaxed text-white/45">Through whichever channel a seller in your market would actually use.</p></div></div>
+          <div class="reveal glass card-spot flex items-start gap-4 rounded-2xl p-5" style="transition-delay:90ms"><span class="font-display shrink-0 text-[.85rem] font-bold tracking-wider text-brand-400/70">02</span><div><h3 class="text-[.98rem] font-semibold">I log every timestamp</h3><p class="mt-1.5 text-[.86rem] leading-relaxed text-white/45">Submission time, first response time, channel, and what the message actually said.</p></div></div>
+          <div class="reveal glass card-spot flex items-start gap-4 rounded-2xl p-5" style="transition-delay:180ms"><span class="font-display shrink-0 text-[.85rem] font-bold tracking-wider text-brand-400/70">03</span><div><h3 class="text-[.98rem] font-semibold">You get a one-page breakdown</h3><p class="mt-1.5 text-[.86rem] leading-relaxed text-white/45">Exactly where leads are leaking in your current funnel. Yours to keep, whether or not we work together.</p></div></div>
+
+          <div class="reveal glass rounded-2xl p-5" style="transition-delay:280ms">
+            <div class="flex items-center justify-between border-b border-white/8 pb-3"><p class="text-[.7rem] font-semibold tracking-[.12em] text-white/45 uppercase">Sample receipt</p></div>
+            <dl class="mt-3.5 space-y-2.5 text-[.82rem]">
+              <div class="flex justify-between gap-4"><dt class="text-white/45">Inquiry submitted</dt><dd class="font-medium text-white/80 tabular-nums">Tue 10:42 AM</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-white/45">First human response</dt><dd class="font-medium text-red-300 tabular-nums">Wed 2:16 PM</dd></div>
+              <div class="flex justify-between gap-4 border-t border-white/8 pt-2.5"><dt class="text-white/60">Elapsed</dt><dd class="font-display font-semibold text-red-300 tabular-nums">27h 34m</dd></div>
+            </dl>
+            <p class="mt-3.5 text-[.72rem] leading-snug text-white/30">Illustrative example. Yours will show your own timestamps &mdash; good or bad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SYSTEM ============ -->
+<section id="system" class="relative border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_45%_at_50%_15%,rgba(47,107,255,.09),transparent_70%)]"></div>
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>The mechanism</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">The Lead Generation System</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">Five stages. Every one of them owned by me, not handed back to you halfway through.</p>
+    </div>
+
+    <div class="relative mx-auto mt-16 max-w-5xl sm:mt-20">
+      <div aria-hidden="true" class="absolute top-6 bottom-6 left-[1.4rem] w-px bg-gradient-to-b from-brand-400/60 via-brand-500/25 to-transparent sm:left-[1.75rem] lg:left-1/2 lg:-translate-x-1/2"></div>
+      <ol id="system-steps"></ol>
+    </div>
+
+    <p class="reveal mx-auto mt-14 max-w-2xl rounded-2xl border border-white/8 bg-white/[.02] p-6 text-center text-[.95rem] leading-relaxed text-white/55">Every other agency in your inbox sells you step one and stops at step two. <span class="font-medium text-white">Steps three through five are the offer.</span></p>
+  </div>
+</section>
+
+<!-- ============ INCLUDED ============ -->
+<section id="included" class="border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>The build</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">Everything that&rsquo;s included</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">Built in your accounts, in your name. If we part ways, all of it stays with you.</p>
+    </div>
+
+    <ul id="included-grid" class="mt-14 grid gap-3.5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3"></ul>
+
+    <div class="reveal mt-6 flex flex-col items-center gap-3 rounded-2xl border border-brand-400/15 bg-brand-600/8 px-6 py-5 text-center sm:flex-row sm:justify-center sm:gap-4 sm:text-left">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/18 text-brand-300"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+      <p class="text-[.95rem] leading-relaxed text-white/70">All twelve are built inside <span class="font-semibold text-white">your accounts, in your name</span>. If we part ways, every campaign, automation, contact and dollar of ad history stays with you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section id="different" class="border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>The difference</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">Where every other agency stops</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">Most agencies deliver a lead and disappear. The lead is where their job ends and your unpaid second job begins.</p>
+    </div>
+
+    <div class="reveal mt-14 hidden overflow-hidden rounded-3xl border border-white/8 lg:block">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="bg-white/[.02]">
+            <th scope="col" class="w-[26%] px-6 py-5 text-[.72rem] font-semibold tracking-[.14em] text-white/40 uppercase">What you get</th>
+            <th scope="col" class="w-[37%] border-l border-white/8 px-6 py-5"><span class="block text-[.95rem] font-semibold text-white/55">Traditional Marketing Agency</span><span class="mt-0.5 block text-[.72rem] text-white/30">Launch ads &middot; send leads &middot; done</span></th>
+            <th scope="col" class="w-[37%] border-l border-brand-400/20 bg-gradient-to-b from-brand-600/14 to-transparent px-6 py-5"><span class="block text-[.95rem] font-semibold">The 60-Second Listing Engine</span><span class="mt-0.5 block text-[.72rem] text-brand-300/80">Owned end to end, through the held appointment</span></th>
+          </tr>
+        </thead>
+        <tbody id="cmp-body"></tbody>
+      </table>
+    </div>
+
+    <div id="cmp-stack" class="mt-12 grid gap-4 lg:hidden"></div>
+
+    <ul id="pillars" class="mt-16 grid gap-4 sm:mt-20 sm:grid-cols-2"></ul>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results" class="relative border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(65%_45%_at_50%_0%,rgba(47,107,255,.10),transparent_70%)]"></div>
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>The numbers</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">What to expect, stated before you buy</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">The vague version is how you got burned last time. These are modelled ranges at $2,000/month in ad spend in a normal US metro, by month two &mdash; not a guarantee, and not a client result.</p>
+    </div>
+
+    <div class="mt-14 grid gap-4 sm:mt-16 lg:grid-cols-[1.15fr_.85fr]">
+      <div class="reveal glass h-full overflow-hidden rounded-3xl">
+        <div class="flex items-start justify-between gap-4 border-b border-white/8 px-6 py-5 sm:px-8">
+          <div><p class="text-[.7rem] font-semibold tracking-[.14em] text-brand-300/80 uppercase">Projection &mdash; not a guarantee</p><p class="mt-1.5 text-[.85rem] text-white/45">Projected performance model &mdash; month two, $2,000/mo ad spend</p></div>
+        </div>
+        <table class="w-full border-collapse text-left">
+          <tbody>
+            <tr class="border-b border-white/6"><th scope="row" class="px-6 py-5 text-[.95rem] font-medium text-white/70 sm:px-8">Raw seller leads</th><td class="px-6 py-5 text-right sm:px-8"><span class="font-display text-[1.7rem] font-bold tabular-nums sm:text-[2.1rem]">40&ndash;60</span><span class="ml-1.5 text-[.8rem] text-white/35">/ month</span></td></tr>
+            <tr class="border-b border-white/6"><th scope="row" class="px-6 py-5 text-[.95rem] font-medium text-white/70 sm:px-8">Qualified seller conversations</th><td class="px-6 py-5 text-right sm:px-8"><span class="font-display text-[1.7rem] font-bold tabular-nums sm:text-[2.1rem]">8&ndash;12</span><span class="ml-1.5 text-[.8rem] text-white/35">/ month</span></td></tr>
+            <tr><th scope="row" class="px-6 py-5 text-[.95rem] font-medium text-white/70 sm:px-8">Held listing appointments</th><td class="px-6 py-5 text-right sm:px-8"><span class="font-display text-[1.7rem] font-bold tabular-nums sm:text-[2.1rem]">3&ndash;6</span><span class="ml-1.5 text-[.8rem] text-white/35">/ month</span></td></tr>
+          </tbody>
+        </table>
+        <p class="border-t border-white/8 px-6 py-5 text-[.83rem] leading-relaxed text-white/40 sm:px-8">Month one is a learning phase &mdash; expect roughly half of that while the campaign finds its footing. Anyone promising a full pipeline in week one is guessing or lying.</p>
+      </div>
+
+      <div class="reveal h-full rounded-3xl border border-brand-400/18 bg-gradient-to-br from-brand-600/14 via-navy-900/40 to-transparent p-6 sm:p-8" style="transition-delay:90ms">
+        <h3 class="font-display text-[1.2rem] leading-snug font-semibold sm:text-[1.35rem]">Why 3&ndash;6 appointments a month is worth having</h3>
+        <ol class="mt-7 space-y-1">
+          <li><div class="flex items-baseline gap-4"><span class="font-display w-[5.5rem] shrink-0 text-[1.75rem] leading-none font-bold text-gradient-blue tabular-nums sm:text-[2rem]">3&ndash;6</span><span><span class="block text-[.92rem] font-medium text-white/80">Held listing appointments</span><span class="mt-0.5 block text-[.78rem] text-white/40">per month, from month two</span></span></div><div class="my-2.5 ml-[1.6rem] h-5 w-px bg-white/12"></div></li>
+          <li><div class="flex items-baseline gap-4"><span class="font-display w-[5.5rem] shrink-0 text-[1.75rem] leading-none font-bold text-gradient-blue tabular-nums sm:text-[2rem]">1&ndash;2</span><span><span class="block text-[.92rem] font-medium text-white/80">Listings signed</span><span class="mt-0.5 block text-[.78rem] text-white/40">if one in three converts</span></span></div><div class="my-2.5 ml-[1.6rem] h-5 w-px bg-white/12"></div></li>
+          <li><div class="flex items-baseline gap-4"><span class="font-display w-[5.5rem] shrink-0 text-[1.55rem] leading-none font-bold text-gradient-blue tabular-nums sm:text-[1.75rem]">$10&ndash;12K</span><span><span class="block text-[.92rem] font-medium text-white/80">Commission per closing</span><span class="mt-0.5 block text-[.78rem] text-white/40">typical US listing side</span></span></div></li>
+        </ol>
+        <p class="mt-7 border-t border-white/10 pt-4 text-[.78rem] leading-relaxed text-white/35">Illustrative maths, not a projection of your income. Your conversion rate depends on how you run the appointment.</p>
+      </div>
+    </div>
+
+    <div class="reveal mt-4 flex flex-col gap-4 rounded-3xl border border-amber-400/15 bg-amber-400/[.04] p-6 sm:flex-row sm:p-8">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/12 text-amber-300"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+      <div><h3 class="text-[1.02rem] font-semibold">The part most agencies leave out</h3><p class="mt-2 text-[.92rem] leading-relaxed text-white/55">Seller leads from paid social are early-stage. A meaningful share are 6&ndash;18 months out. The 3&ndash;6 appointments a month are the near-term ones. The rest go into a nurture sequence that keeps working in the background &mdash; which is exactly why the system matters more than the ads.</p></div>
+    </div>
+
+    <div class="mt-20 sm:mt-24">
+      <div class="reveal mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+        <h3 class="font-display text-[1.85rem] leading-tight font-semibold sm:text-[2.4rem]">Client results</h3>
+        <p class="text-[.98rem] leading-relaxed text-white/50">I am taking on three founding agents. Their results get published here at day 90 &mdash; with real names, real numbers and permission on file. Until then these slots stay empty, because a testimonial you cannot verify is worth less than an honest blank.</p>
+      </div>
+
+      <div class="reveal mt-10">
+        <div class="relative overflow-hidden rounded-3xl" role="group" aria-roledescription="carousel" aria-label="Reserved client result slots">
+          <div id="slider-track" class="flex transition-transform duration-600 ease-[cubic-bezier(.16,1,.3,1)]"></div>
+        </div>
+        <div class="mt-5 flex items-center justify-center gap-4">
+          <button type="button" id="slide-prev" aria-label="Previous slot" class="glass flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-all hover:-translate-x-0.5 hover:text-white"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H5M9 4.5 4.5 10 9 15.5"/></svg></button>
+          <div id="slider-dots" class="flex items-center gap-2"></div>
+          <button type="button" id="slide-next" aria-label="Next slot" class="glass flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-all hover:translate-x-0.5 hover:text-white"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 4.5 15.5 10 11 15.5"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <p class="reveal mx-auto mt-12 max-w-3xl border-t border-white/8 pt-6 text-center text-[.76rem] leading-relaxed text-white/30">Statistics cited: WAV Group / Weichert broker responsiveness study (2014); Lead Response Management Study, Oldroyd, MIT &amp; InsideSales.com (2007). Meta performance ranges are current industry benchmarks and will be replaced with client numbers as they come in.</p>
+  </div>
+</section>
+
+<!-- ============ QUALIFIED ============ -->
+<section id="qualified" class="border-t border-white/6 py-16 sm:py-20">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>In writing</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">What &ldquo;qualified&rdquo; actually means</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">Written down so we never argue about an invoice. An appointment counts only if all five are true.</p>
+    </div>
+    <ol id="criteria" class="mt-12 grid gap-3 sm:mt-14 sm:grid-cols-2 lg:grid-cols-5"></ol>
+    <p class="reveal mt-8 text-center font-display text-[1.15rem] font-medium sm:text-[1.35rem]">Anything short of all five, you do not pay. No debate, no invoice.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>The first 14 days</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">From call to live campaign</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">Live in 14 days from full account access, or your setup fee is refunded and I keep building at no charge until it is.</p>
+    </div>
+    <div class="relative mt-16 sm:mt-20">
+      <div aria-hidden="true" class="absolute top-[3.15rem] right-0 left-0 hidden h-px bg-gradient-to-r from-transparent via-brand-400/35 to-transparent lg:block"></div>
+      <div aria-hidden="true" class="absolute top-4 bottom-4 left-[1.375rem] w-px bg-gradient-to-b from-brand-400/50 via-brand-500/20 to-transparent lg:hidden"></div>
+      <ol id="process-steps" class="grid gap-8 lg:grid-cols-5 lg:gap-4"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="relative border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_45%_at_50%_0%,rgba(29,78,216,.12),transparent_70%)]"></div>
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>Founding rate &mdash; 3 agents</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">The price, before the call</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">You should not have to sit through a pitch to find out what something costs. In exchange for this rate I ask for a short video testimonial at day 90 if you are happy, permission to publish your results, and two referrals if the system works. If it does not work, you owe me none of it.</p>
+    </div>
+
+    <div class="mt-14 grid gap-4 sm:mt-16 lg:grid-cols-[1.1fr_.9fr]">
+      <div class="reveal glass h-full overflow-hidden rounded-3xl">
+        <div class="border-b border-white/8 px-6 py-5 sm:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-[1.2rem] font-semibold">What it costs</h3>
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/8 px-3 py-1.5 text-[.68rem] font-semibold tracking-[.1em] text-emerald-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400"></span></span>3 founding slots</span>
+          </div>
+        </div>
+        <table class="w-full border-collapse text-left"><tbody id="price-rows"></tbody></table>
+        <div class="border-t border-white/8 px-6 py-5 sm:px-8"><p class="text-[.85rem] leading-relaxed text-white/45">Your ad spend goes straight from your card to Meta. No markup, no middleman, and you can see every dollar in your own dashboard. The $500 rate is introductory for the first 90 days, stated up front so there are no surprises later. From month four it moves to $1,200/mo &mdash; and by then you will have three months of your own numbers to judge whether it is worth it.</p></div>
+      </div>
+
+      <div class="reveal flex h-full flex-col rounded-3xl border border-brand-400/18 bg-gradient-to-br from-brand-600/14 via-navy-900/40 to-transparent p-6 sm:p-8" style="transition-delay:90ms">
+        <h3 class="font-display text-[1.2rem] font-semibold">A realistic first 90 days</h3>
+        <dl class="mt-6 space-y-3">
+          <div class="flex items-baseline justify-between gap-4"><dt class="text-[.88rem] text-white/55">Setup &amp; build</dt><dd class="font-display shrink-0 text-[1rem] font-semibold text-white/75 tabular-nums">$1,000</dd></div>
+          <div class="flex items-baseline justify-between gap-4"><dt class="text-[.88rem] text-white/55">Management (3 months)</dt><dd class="font-display shrink-0 text-[1rem] font-semibold text-white/75 tabular-nums">$1,500</dd></div>
+          <div class="flex items-baseline justify-between gap-4"><dt class="text-[.88rem] text-white/55">~12 held appointments @ $150</dt><dd class="font-display shrink-0 text-[1rem] font-semibold text-white/75 tabular-nums">$1,800</dd></div>
+          <div class="flex items-baseline justify-between gap-4 border-t border-white/12 pt-3"><dt class="text-[.88rem] font-semibold">Total to me</dt><dd class="font-display shrink-0 text-[1.25rem] font-bold tabular-nums">$4,300</dd></div>
+          <div class="flex items-baseline justify-between gap-4"><dt class="text-[.88rem] text-white/55">Your ad spend (3 months)</dt><dd class="font-display shrink-0 text-[1rem] font-semibold text-white/75 tabular-nums">$4,500</dd></div>
+        </dl>
+        <div class="mt-7 rounded-2xl border border-white/10 bg-white/[.03] p-5">
+          <div class="flex items-start gap-3"><span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-400/12 text-emerald-300"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 9.5 11l4 4L21 7.5"/><path d="M15 7.5h6v6"/></svg></span><p class="text-[.95rem] leading-relaxed font-medium text-white/85">If that produces 3&ndash;4 listings, you are at $30,000&ndash;$48,000 in commission.</p></div>
+          <p class="mt-3 pl-11 text-[.75rem] text-white/35">Illustrative. Listings depend on how you run the appointment.</p>
+        </div>
+        <div class="mt-auto pt-7">
+          <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="sheen group flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-7 py-4 font-semibold shadow-[0_18px_45px_-16px_rgba(47,107,255,.85)] transition-all hover:-translate-y-0.5">Book My Free Strategy Call<svg viewBox="0 0 20 20" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          <p class="mt-3 text-center text-[.78rem] text-white/35">No contract signed on the call. You get the audit either way.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEE ============ -->
+<section id="guarantee" class="border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>Risk reversal</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">I only guarantee what I actually control</h2>
+      <p class="reveal max-w-2xl text-[1.02rem] leading-relaxed text-mist sm:text-[1.1rem]" style="transition-delay:120ms">Anything else is a sales trick, and you would be right to distrust it.</p>
+    </div>
+
+    <ul id="guarantees" class="mt-14 grid gap-3.5 sm:mt-16 sm:grid-cols-2"></ul>
+
+    <div class="reveal mt-4 flex flex-col gap-4 rounded-3xl border border-white/8 bg-white/[.015] p-6 sm:flex-row sm:p-8">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/6 text-white/50"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      <div><h3 class="text-[1.02rem] font-semibold text-white/85">What I will not guarantee</h3><p class="mt-2 text-[.92rem] leading-relaxed text-white/50">I cannot guarantee you close deals. That depends on how you run the appointment. I can put a qualified seller in front of you &mdash; I cannot deliver your listing presentation for you.</p></div>
+    </div>
+
+    <div class="mt-16 sm:mt-20">
+      <h3 class="reveal text-center font-display text-[1.75rem] leading-tight font-semibold sm:text-[2.2rem]">The honest downside</h3>
+      <div class="mt-9 grid gap-4 md:grid-cols-2">
+        <div class="reveal h-full rounded-3xl border border-emerald-400/15 bg-emerald-400/[.035] p-6 sm:p-8">
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-400/12 px-3 py-1.5 text-[.68rem] font-semibold tracking-[.14em] text-emerald-300 uppercase">Best case</span>
+          <p class="mt-5 text-[.95rem] leading-relaxed text-white/60">Live in 14 days, pipeline filling by week six, 3&ndash;6 listing appointments a month, and a follow-up system that keeps producing whether or not you keep paying me.</p>
+        </div>
+        <div class="reveal h-full rounded-3xl border border-amber-400/15 bg-amber-400/[.035] p-6 sm:p-8" style="transition-delay:90ms">
+          <span class="inline-flex items-center gap-2 rounded-full bg-amber-400/12 px-3 py-1.5 text-[.68rem] font-semibold tracking-[.14em] text-amber-300 uppercase">Worst case</span>
+          <p class="mt-5 text-[.95rem] leading-relaxed text-white/60">The ads underperform, you get fewer appointments than projected, and you are out roughly $2,500 in fees plus whatever you spent on ads. You would still own the entire automation build, your properly configured ad account, and every lead the campaign generated.</p>
+        </div>
+      </div>
+      <p class="reveal mx-auto mt-8 max-w-2xl text-center text-[.98rem] leading-relaxed font-medium text-white/70 sm:text-[1.05rem]">Your real exposure is your ad budget. I am not going to tell you it is zero, because it is not &mdash; and anyone who tells you otherwise is selling you something.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="border-t border-white/6 py-20 sm:py-28 lg:py-36">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+      <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.04] px-4 py-1.5 text-[.7rem] font-semibold tracking-[.18em] text-brand-300 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400 text-brand-400"></span></span>Straight answers</span>
+      <h2 class="reveal text-[2rem] leading-[1.08] font-semibold sm:text-[2.75rem] lg:text-[3.35rem]" style="transition-delay:60ms">Questions you should be asking</h2>
+    </div>
+    <div class="mx-auto mt-14 max-w-3xl sm:mt-16">
+      <ul id="faq-list" class="space-y-2.5"></ul>
+      <div class="reveal mt-8 flex flex-col items-center gap-4 rounded-2xl border border-white/8 bg-white/[.02] px-6 py-7 text-center">
+        <p class="text-[.98rem] text-white/60">Still have a question I have not answered here?</p>
+        <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="glass inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-semibold text-white/90 transition-all hover:-translate-y-0.5 hover:bg-white/10">Ask it on a 30-minute call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="book" class="relative py-20 sm:py-28 lg:py-32">
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-[2rem] border border-brand-400/20 sm:rounded-[2.75rem]">
+      <div aria-hidden="true" class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-navy-700 via-navy-900 to-ink"></div>
+        <div class="absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(47,107,255,.42),transparent_65%)] blur-3xl"></div>
+        <div class="grid-lines absolute inset-0"></div><div class="noise absolute inset-0"></div>
+      </div>
+
+      <div class="flex flex-col items-center px-6 py-16 text-center sm:px-12 sm:py-20 lg:py-24">
+        <span class="reveal inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/6 px-4 py-1.5 text-[.7rem] font-semibold tracking-[.16em] text-white/70 uppercase"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400"></span></span>3 founding agent slots</span>
+        <h2 class="reveal mt-7 max-w-3xl text-[2.1rem] leading-[1.05] font-semibold tracking-[-.04em] sm:text-[3rem] lg:text-[3.6rem]" style="transition-delay:70ms">Ready to generate more qualified buyer &amp; seller leads?</h2>
+        <p class="reveal mt-6 max-w-2xl text-[1rem] leading-relaxed text-white/60 sm:text-[1.1rem]" style="transition-delay:130ms">Book the call and I will run the response test on your funnel before we speak &mdash; the timestamps, and a one-page breakdown of where your leads are leaking. Thirty minutes, no pitch deck.</p>
+
+        <div class="reveal mt-10 flex w-full justify-center sm:w-auto" style="transition-delay:200ms">
+          <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="sheen group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 font-semibold text-navy-950 transition-all hover:-translate-y-0.5 sm:w-auto sm:px-9 sm:py-[1.15rem] sm:text-[1.05rem]">Book My Free Strategy Call<svg viewBox="0 0 20 20" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+        </div>
+
+        <ul id="final-badges" class="reveal mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3" style="transition-delay:260ms"></ul>
+        <p class="reveal mt-10 max-w-xl border-t border-white/10 pt-7 text-[.92rem] leading-relaxed text-white/45" style="transition-delay:320ms">If the numbers embarrass you, we will talk. If they do not, I will tell you so and you have lost nothing but ten minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative border-t border-white/8 bg-ink-2">
+  <div class="container-page">
+    <div class="reveal glass relative -mt-px overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(47,107,255,.28),transparent_65%)] blur-3xl"></div>
+      <div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-xl">
+          <p class="text-[.7rem] font-semibold tracking-[.18em] text-brand-300/80 uppercase">One question before you go</p>
+          <h2 class="mt-4 font-display text-[1.6rem] leading-tight font-semibold sm:text-[2.1rem]">How long did your last lead actually wait?</h2>
+          <p class="mt-4 text-[.95rem] leading-relaxed text-white/50">Most agents guess &ldquo;under an hour.&rdquo; The broker average is over fifteen. Book the call and I will find out which one you are &mdash; then walk you through your own timestamps.</p>
+        </div>
+        <div class="shrink-0">
+          <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="sheen group flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-brand-400 to-brand-600 px-7 py-4 font-semibold shadow-[0_18px_45px_-16px_rgba(47,107,255,.85)] transition-all hover:-translate-y-0.5 lg:w-auto sm:px-9 sm:py-[1.15rem] sm:text-[1.05rem]">Book My Free Strategy Call<svg viewBox="0 0 20 20" class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+          <p class="mt-3 text-center text-[.75rem] text-white/35 lg:text-right">Takes me a few minutes. Costs you nothing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-600"><svg viewBox="0 0 24 24" class="h-4 w-4 text-white" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+          <span class="flex flex-col leading-none"><span class="font-display text-[.95rem] font-bold tracking-[.02em]">AdilStudios</span><span class="mt-0.5 text-[.55rem] font-medium tracking-[.22em] text-brand-300/80">LISTING ENGINE</span></span>
+        </div>
+        <p class="mt-5 max-w-sm text-[.9rem] leading-relaxed text-white/45">Meta ads and AI follow-up systems that put qualified sellers on the calendars of listing-focused agents. Built for one industry, in one market.</p>
+        <p class="mt-5 text-[.85rem] text-white/40">Serving licensed agents across the United States</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="text-[.7rem] font-semibold tracking-[.16em] text-white/35 uppercase">The page</h2>
+        <ul class="mt-5 space-y-3">
+          <li><a href="#who-its-for" class="text-[.9rem] text-white/55 hover:text-white">Who it is for</a></li>
+          <li><a href="#problem" class="text-[.9rem] text-white/55 hover:text-white">The problem</a></li>
+          <li><a href="#system" class="text-[.9rem] text-white/55 hover:text-white">The system</a></li>
+          <li><a href="#included" class="text-[.9rem] text-white/55 hover:text-white">What&rsquo;s included</a></li>
+          <li><a href="#pricing" class="text-[.9rem] text-white/55 hover:text-white">Pricing</a></li>
+          <li><a href="#faq" class="text-[.9rem] text-white/55 hover:text-white">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="text-[.7rem] font-semibold tracking-[.16em] text-white/35 uppercase">Start here</h2>
+        <ul class="mt-5 space-y-3">
+          <li><a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="text-[.9rem] text-white/55 hover:text-white">Book a strategy call</a></li>
+          <li><a href="mailto:hello@example.com" class="text-[.9rem] text-white/55 hover:text-white">hello@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/8 py-8">
+      <ul class="space-y-2.5">
+        <li class="text-[.72rem] leading-relaxed text-white/25">Not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc., Zillow Group, or any listed CRM provider. All trademarks belong to their respective owners.</li>
+        <li class="text-[.72rem] leading-relaxed text-white/25">Performance figures on this page are modelled industry benchmarks, clearly labelled as projections, and are not a guarantee of results. Your results depend on your market, your budget and how you run your appointments.</li>
+        <li class="text-[.72rem] leading-relaxed text-white/25">All advertising is run in compliance with the Fair Housing Act and Meta&rsquo;s Special Ad Category requirements for housing.</li>
+      </ul>
+      <p class="mt-6 text-[.72rem] text-white/25">&copy; <span id="year"></span> Adil. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE CTA ============ -->
+<div id="sticky" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-6 px-4 pb-4 opacity-0 transition-all duration-500 lg:hidden" style="padding-bottom:max(1rem,env(safe-area-inset-bottom))">
+  <div class="glass glass-blur flex items-center gap-3 rounded-2xl p-2.5 shadow-[0_20px_50px_-16px_rgba(0,0,0,.95)]">
+    <div class="min-w-0 flex-1 pl-2"><p class="truncate text-[.78rem] font-semibold">3 founding agent slots</p><p class="truncate text-[.68rem] text-white/45">Free funnel audit &middot; no obligation</p></div>
+    <a href="https://calendly.com/adilshakeel293" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-gradient-to-b from-brand-400 to-brand-600 px-4 py-3 text-[.82rem] font-semibold shadow-[0_10px_28px_-10px_rgba(47,107,255,.9)] transition-transform active:scale-95">Book My Free Strategy Call</a>
+  </div>
+</div>
+
+<script>
+const ICON = {
+  megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M14 8a5 5 0 0 1 0 8"/><path d="M17 5.5a9 9 0 0 1 0 13"/>',
+  filter:'<path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/>',
+  bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+  'calendar-x':'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m10 14 4 4M14 14l-4 4"/>',
+  trend:'<path d="M3 17.5 9.5 11l4 4L21 7.5"/><path d="M15 7.5h6v6"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',
+  rocket:'<path d="M13.5 3.5c3.5 0 7 3.5 7 7 0 3-3 6-6 7l-3.5-3.5-3.5-3.5c1-3 4-7 6-7Z"/><circle cx="14.5" cy="9.5" r="1.6"/><path d="M7.5 14.5c-1.5.6-2.6 2-3 4 2-.4 3.4-1.5 4-3"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  form:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  window:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/>',
+  database:'<ellipse cx="12" cy="6" rx="8" ry="3.2"/><path d="M4 6v6c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V6"/><path d="M4 12v6c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-6"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  message:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M9 11h6M9 14.5h3.5"/>',
+  chart:'<path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="12" width="3" height="5" rx="1"/><rect x="12.5" y="8.5" width="3" height="8.5" rx="1"/><rect x="17" y="5.5" width="3" height="11.5" rx="1"/>',
+  tune:'<path d="M5 20v-6M5 10V4M12 20v-9M12 7V4M19 20v-4M19 12V4"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="14" r="2"/>',
+  'chart-down':'<path d="M3 6.5 9.5 13l4-4L21 16.5"/><path d="M15 16.5h6v-6"/>',
+  card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h3"/>',
+  phone:'<path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/>',
+  dice:'<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  snow:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 5.2 12 7.7l2.5-2.5M9.5 18.8 12 16.3l2.5 2.5"/>',
+  stack:'<rect x="3.5" y="3.5" width="17" height="5" rx="1.8"/><rect x="3.5" y="10.5" width="17" height="5" rx="1.8"/><path d="M6 19h12"/>',
+  shield:'<path d="M12 3 5 6v6c0 4.2 2.9 7.9 7 9 4.1-1.1 7-4.8 7-9V6l-7-3Z"/>',
+  build:'<path d="M14.5 6.5a3.8 3.8 0 0 0 5 5l-9 9a2.2 2.2 0 0 1-3.1-3.1l9-9Z"/><path d="M6 3.5 4 5.5l2.5 2.5L9 5.5 6.5 3l-.5.5Z"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+const svg = (n, cls) => '<svg viewBox="0 0 24 24" class="'+(cls||'h-5 w-5')+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[n]||'')+'</svg>';
+const tick = (cls) => '<svg viewBox="0 0 24 24" class="'+(cls||'h-3 w-3')+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+const cross = (cls) => '<svg viewBox="0 0 24 24" class="'+(cls||'h-3 w-3')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+/* ---------- DATA ---------- */
+const NOTFOR=[["Marketing Agencies","I am not white-labelling this. It is built and run for the agent whose licence is on the ad."],["Wholesalers","Different buyer, different compliance surface, different creative. Not what this system is tuned for."],["Anyone expecting overnight success","Month one is a learning phase. Expect roughly half the projected numbers while the campaign finds its footing."],["Anyone wanting to &ldquo;test&rdquo; with $300","Below $1,500/month in spend the data is too thin to optimise. You would be paying me to guess."],["Anyone who wants a list of names","If a spreadsheet of contacts is the deliverable you want, a data broker is cheaper than I am."],["Anyone who will not answer the phone","The system can put a qualified seller on your calendar. It cannot attend the appointment for you."]];
+
+const PAINS=[["chart-down","No consistent lead flow","Three closings one quarter, none the next. You cannot forecast income, so you cannot hire, spend or plan."],["card","Paying Zillow every month","Renting leads that are sold to two other agents at the same time, from a platform that owns the relationship, not you."],["phone","Cold calling barely moves","Hours of dials for a handful of conversations, and the ones who do answer are already working with someone."],["dice","Referrals are unpredictable","A great source of business you have no control over. You cannot turn referrals up in a slow month."],["megaphone","Facebook ads that lose money","Boosted posts and a generic form. Housing ads sit in a restricted category &mdash; run the standard playbook and you get rejected ads or a disabled account."],["clock","No follow-up after the first text","One attempt, no reply, lead abandoned. Most seller leads need a sequence, not a single message."],["snow","Leads going cold in the CRM","Hundreds of contacts nobody has touched in 90 days. That is not a dead database &mdash; it is unworked inventory."],["stack","No CRM, or one nobody uses","Notes in your phone, leads in your inbox, appointments in your head. Nothing compounds because nothing is captured."],["calendar-x","Low appointment rates","Plenty of &ldquo;interested&rdquo; conversations that never convert into a confirmed date, time and address."]];
+
+const STEPS=[
+[1,"Meta Ads","Attention","megaphone","Facebook and Instagram campaigns built for the Special Ad Category rules housing sits under &mdash; no age, gender or ZIP targeting, 15-mile minimum radius. Because targeting is restricted, the creative has to do the qualifying. That is the actual skill in this category now.",["Special Ad Category compliant","Creative-led qualification","Fair Housing language check"]],
+[2,"Qualified Leads","Filtering","filter","Lead forms with the consent language that makes automated texting legal, running inside your ad account. Every inquiry is scored against ownership, area, and timeline before it is allowed anywhere near your calendar.",["TCPA-compliant consent","Owner vs renter check","Service-area match"]],
+[3,"AI Follow-Up","The 60-second window","bolt","Instant SMS and email in under 60 seconds, then a qualification sequence that keeps working for weeks. Automatic opt-out handling and quiet-hours compliance. This is the part every other agency hands back to you.",["Under 60s first touch","Multi-week sequences","Auto opt-out + quiet hours"]],
+[4,"Appointments Booked","The deliverable","calendar","Qualified sellers pick a real slot on your real calendar, with confirmations and reminders that cut no-shows. An appointment only counts &mdash; and only gets invoiced &mdash; when all five criteria are true and they showed up.",["Live calendar sync","Confirmations + reminders","Held-only billing"]],
+[5,"Pipeline Growth","Compounding","trend","A meaningful share of seller leads are 6&ndash;18 months out. They go into a nurture sequence that keeps working in the background, so month six produces from month one traffic. That is why the system matters more than the ads.",["Long-horizon nurture","Weekly optimisation","Reporting you can audit"]]];
+
+const INCLUDED=[["target","Meta Ads Strategy","Offer angle, market positioning and budget plan mapped to your service area before a dollar is spent."],["rocket","Campaign Creation","Full campaign, ad set and creative build inside your Business Manager &mdash; structured for housing restrictions from day one."],["search","Audience Research","Where your seller actually lives, what they are worried about, and the language that gets them to raise a hand."],["layers","Creative Testing","Systematic testing of hooks, formats and angles, because with restricted targeting the creative does the qualifying."],["form","Lead Forms","Instant forms with the written consent language that makes automated SMS follow-up legal."],["window","Landing Pages","Conversion pages for the campaigns that need them, matched to the ad so the message never breaks."],["database","CRM Setup","Follow Up Boss, kvCORE, Sierra, Chime &mdash; whatever you use. No CRM yet? I will set one up."],["mail","AI Email Automation","Qualification and nurture sequences that keep working on the 6&ndash;18 month sellers while you list the ready ones."],["message","SMS Follow-Up","Under-60-second first touch, carrier registration filed on day one, quiet hours and opt-outs handled automatically."],["calendar","Appointment Booking","Calendar integration, confirmations and reminders so the qualified ones actually turn up."],["chart","Reporting Dashboard","Leads, response times, appointments booked, appointments held &mdash; the numbers you would use to fire me."],["tune","Weekly Optimisation","Creative and targeting adjustments off real data, plus what I am changing next and why."]];
+
+const CMP=[["Strategy before spend",0,"Copy-paste campaign template",1,"Market, offer and budget mapped first"],["Meta ads managed",1,"Launch and leave",1,"Rebuilt weekly off real data"],["Housing compliance (Special Ad Category)",0,"Often run as a standard campaign",1,"Configured correctly before launch"],["Lead qualification",0,"Every form fill forwarded to you",1,"Five written criteria, scored automatically"],["Response time",0,"Whenever you get to it",1,"Under 60 seconds, measured monthly"],["AI follow-up sequences",0,"Not their job",1,"Multi-week SMS + email, opt-outs handled"],["TCPA / carrier registration",0,"Rarely mentioned",1,"Filed day one, before texts go out"],["CRM setup",0,"&ldquo;Just plug it into your CRM&rdquo;",1,"Built into the CRM you already use"],["Appointment booking",0,"Your job",1,"Confirmed on your live calendar"],["Reporting",0,"Impressions and clicks",1,"Leads, response time, booked and held"],["What you pay for",0,"Leads &mdash; qualified or not",1,"Held appointments only"],["Who owns the accounts",0,"Their Business Manager",1,"Yours. All of it stays with you."]];
+
+const PILLARS=[["01","I own the hour after the click","Most agencies deliver a lead and disappear. My job is not done until someone qualified is sitting across from you."],["02","I run compliance properly","Housing ads are locked into a restricted category. Run it wrong and you get rejected ads, a disabled account, or a Fair Housing complaint with your licence attached. Automated SMS without registration and written consent carries statutory damages of $500&ndash;$1,500 per message. Both are configured before a single ad runs."],["03","The creative does the qualifying","No age targeting, no gender targeting, no ZIP-level targeting, 15-mile minimum radius. When targeting is restricted, the ad itself has to filter. That is where I spend my time."],["04","You own everything","Your ad account, your tracking, your CRM, your lead data, your automations. If we part ways, it all stays with you. Nothing is hostage."]];
+
+const SLOTS=[["Founding Agent 01","Reserved"],["Founding Agent 02","Reserved"],["Founding Agent 03","Open"]];
+
+const CRIT=[["01","They own the property","Not a renter. Not a lookie-loo."],["02","The property is in your service area","Inside the area we agreed on before launch."],["03","They intend to sell within 6 months","Timeline indicated by the seller, not assumed by me."],["04","They confirmed a specific date and time","With you, on your calendar."],["05","They showed up","No-shows are free. Reschedules count once they are held."]];
+
+const PROC=[["Step 1","30 minutes","Book The Call","calendar","We look at your market, your current lead sources and what a listing is actually worth to you. If it is not a fit, I will say so on the call."],["Days 1&ndash;3","Audit &amp; access","Strategy Session","search","I run the response test on your funnel, review your ad account and CRM, and map exactly where leads are dying. You get the findings whether or not we continue."],["Days 3&ndash;12","Setup &amp; build","Build The Engine","build","Ad account, tracking and lead forms configured in your account. Carrier registration filed day one &mdash; it takes several business days to approve, and without it your texts silently stop delivering. Then the follow-up engine, qualification sequence and calendar integration."],["Days 12&ndash;14","Launch","Launch Ads","rocket","Campaign live and structured for the targeting restrictions Meta imposes on housing ads, with Fair Housing language checked before anything runs."],["Week 3+","Ongoing","Generate Leads &amp; Optimise Weekly","trend","Creative and targeting adjustments off real data, plus a weekly report showing leads, response times, appointments booked, appointments held, and what I am changing next."]];
+
+const PRICE=[["Setup &amp; build","$1,000","One time. Refunded if you are not live in 14 days."],["Monthly management","$500/mo","First 90 days. Then $1,200/mo."],["Per held listing appointment","$150","Only when all five criteria are met."],["Ad spend","$1,500/mo min","Paid by you, directly to Meta. Never touches my account."],["Term","90 days","Then month-to-month, 30 days notice."]];
+
+const GUAR=[["Live in 14 days","If your system is not built and running 14 days after I have full account access, your setup fee is refunded in full and I keep building at no charge until it is."],["Under 60 seconds, every time","If median first-response time in any month exceeds 60 seconds, that month&rsquo;s management fee is free."],["You only pay for appointments that happen","No-shows are free. Unqualified leads are free. If it does not meet all five criteria, it does not get invoiced."],["Cancel anytime after 90 days","Thirty days notice. Everything &mdash; ad account, CRM, automations, lead data &mdash; stays in your name."]];
+
+const FAQ=[["How much ad spend do I need?","$1,500/month minimum, paid by you directly to Meta from your own card. It never touches my account, there is no markup, and you can see every dollar in your own dashboard. The projections on this page assume $2,000/month. Below $1,500 the data is too thin to optimise properly &mdash; you would be paying me to guess."],["Do you guarantee sales?","No, and be careful with anyone who does. I guarantee four things I actually control: live in 14 days or your setup fee is refunded; median first-response under 60 seconds or that month is free; you only pay for held, qualified appointments; and you can cancel after 90 days with everything staying in your name. I cannot guarantee closings &mdash; that depends on how you run the listing presentation."],["How long before I see results?","Your system is live within 14 days of full account access. Month one is a learning phase &mdash; expect roughly half the projected volume while the campaign finds its footing. By month two, at $2,000/month spend in a normal US metro, the model is 40&ndash;60 raw seller leads, 8&ndash;12 qualified conversations and 3&ndash;6 held listing appointments per month."],["What CRM do you use?","Yours. Follow Up Boss, kvCORE, Sierra Interactive, Chime &mdash; the follow-up engine gets built into the system your team already logs into, so nobody has to learn new software. If you do not have a CRM, I will set one up in your name, and it stays yours if we part ways."],["How are leads qualified?","Against five written criteria, and an appointment only gets invoiced if all five are true: they own the property; it is inside your service area; they have indicated a timeline to sell within six months; they confirmed a specific date and time with you; and they showed up. No-shows are free. Reschedules count once they are held. Anything short of all five, you do not pay."],["Are these leads exclusive to me?","Yes. They come from campaigns running in your own ad account, into your own CRM, from your own budget. Nothing is resold, shared or distributed to other agents in your market &mdash; which is structurally different from how portal leads work."],["Is this compliant with Fair Housing and Meta&rsquo;s rules?","It is configured for it before anything runs. Housing ads sit in Meta&rsquo;s Special Ad Category &mdash; no age targeting, no gender targeting, no ZIP-level targeting, and a 15-mile minimum radius. Run it as a standard campaign and you risk rejected ads, a disabled account, or a Fair Housing complaint with your licence attached. Ad copy also gets a Fair Housing language check before launch."],["What about the text messages &mdash; is automated SMS legal?","Only when it is set up correctly, which is why it is done on day one. Your lead form carries the written consent language that permits automated texting, and your carrier registration is filed immediately &mdash; it takes several business days to approve, and without it your texts silently stop delivering. Opt-outs and quiet hours are handled automatically. Automated SMS without proper registration and consent carries statutory damages of $500&ndash;$1,500 per message."],["What happens if I cancel?","After the initial 90 days it is month-to-month with 30 days notice. Everything stays with you: your ad account, your tracking, your CRM, your lead data and your automations. Nothing is hostage, and the follow-up system keeps running whether or not you keep paying me."],["Why only three agents?","Because at this rate I am trading price for proof. Three founding agents get the introductory rate; in exchange I ask for a video testimonial at day 90 if you are happy, permission to publish your results, and two referrals if the system works. If it does not work, you owe me none of it. Once those three slots are filled, that is it &mdash; not because of a countdown timer, but because I run these accounts personally."]];
+
+/* ---------- RENDER ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('hero-chart').innerHTML = [34,41,38,52,47,63,58,71,66,79,74,88].map((v,i)=>
+  '<div class="bar-grow flex-1 rounded-t-[3px] bg-gradient-to-t from-brand-600/35 to-brand-400 sm:rounded-t-md" style="height:'+(v/88*100)+'%;animation-delay:'+(i*55)+'ms;opacity:'+(0.45+(i/12)*0.55)+'"></div>').join('');
+
+document.getElementById('notfor').innerHTML = NOTFOR.map(([t,b],i)=>
+  '<li class="reveal group h-full rounded-2xl border border-white/7 bg-white/[.015] p-5 transition-colors hover:border-red-400/20 hover:bg-red-500/[.04] sm:p-6" style="transition-delay:'+(i*55)+'ms"><div class="flex items-center gap-2.5"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-red-500/12 text-red-300/80">'+cross()+'</span><h4 class="text-[.98rem] font-semibold text-white/85">'+t+'</h4></div><p class="mt-2.5 text-[.86rem] leading-relaxed text-white/45">'+b+'</p></li>').join('');
+
+document.getElementById('pains').innerHTML = PAINS.map(([ic,t,b],i)=>
+  '<li class="reveal glass-soft card-spot group h-full rounded-2xl p-6" style="transition-delay:'+((i%3)*70)+'ms"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[.045] text-white/55 ring-1 ring-white/8 transition-all group-hover:bg-brand-500/12 group-hover:text-brand-300 group-hover:ring-brand-400/20">'+svg(ic)+'</span><h3 class="mt-5 text-[1.02rem] font-semibold">'+t+'</h3><p class="mt-2.5 text-[.88rem] leading-relaxed text-white/45">'+b+'</p></li>').join('');
+
+document.getElementById('system-steps').innerHTML = STEPS.map(([n,t,k,ic,b,chips],i)=>{
+  const flip = i%2===1;
+  const arrow = i<STEPS.length-1 ? '<div aria-hidden="true" class="relative z-10 mt-1 ml-[1.4rem] flex h-6 -translate-x-1/2 items-center justify-center sm:ml-[1.75rem] lg:mx-auto lg:ml-0 lg:translate-x-0"><svg viewBox="0 0 12 20" class="h-4 w-3 text-brand-400/50" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14M2 12l4 4 4-4"/></svg></div>' : '';
+  return '<li class="reveal relative pb-6"><div class="flex items-start gap-5 sm:gap-7 lg:gap-0 '+(flip?'lg:flex-row-reverse':'lg:flex-row')+'">'
+  +'<div class="relative z-10 shrink-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2"><span class="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 shadow-[0_12px_32px_-10px_rgba(47,107,255,.95)] ring-1 ring-white/20 sm:h-14 sm:w-14"><span class="font-display text-[.95rem] font-bold sm:text-[1.15rem]">'+n+'</span></span></div>'
+  +'<div class="min-w-0 flex-1 lg:w-1/2 lg:flex-none '+(flip?'lg:pr-16':'lg:pl-16')+'"><div class="glass card-spot group rounded-3xl p-6 sm:p-7">'
+  +'<div class="flex flex-wrap items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/12 text-brand-300 ring-1 ring-brand-400/15 transition-transform group-hover:scale-110">'+svg(ic)+'</span><div><p class="text-[.66rem] font-semibold tracking-[.16em] text-brand-300/70 uppercase">'+k+'</p><h3 class="font-display text-[1.3rem] leading-tight font-semibold sm:text-[1.5rem]">'+t+'</h3></div></div>'
+  +'<p class="mt-4 text-[.92rem] leading-relaxed text-white/55">'+b+'</p>'
+  +'<ul class="mt-5 flex flex-wrap gap-2">'+chips.map(c=>'<li class="rounded-full border border-white/8 bg-white/[.03] px-3 py-1.5 text-[.72rem] font-medium text-white/55">'+c+'</li>').join('')+'</ul>'
+  +'</div></div></div>'+arrow+'</li>';
+}).join('');
+
+document.getElementById('included-grid').innerHTML = INCLUDED.map(([ic,t,b],i)=>
+  '<li class="reveal glass-soft card-spot group relative h-full overflow-hidden rounded-2xl p-6" style="transition-delay:'+((i%3)*70)+'ms"><span aria-hidden="true" class="font-display absolute top-4 right-5 text-[.75rem] font-bold text-white/8 tabular-nums transition-colors group-hover:text-brand-400/25">'+String(i+1).padStart(2,'0')+'</span><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/18 to-brand-600/5 text-brand-300 ring-1 ring-brand-400/12 transition-transform group-hover:scale-110">'+svg(ic)+'</span><h3 class="mt-5 text-[1.02rem] font-semibold">'+t+'</h3><p class="mt-2.5 text-[.87rem] leading-relaxed text-white/45">'+b+'</p></li>').join('');
+
+const mark = ok => ok
+  ? '<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/14 text-emerald-300 ring-1 ring-emerald-400/22">'+tick('h-3.5 w-3.5')+'</span>'
+  : '<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500/10 text-red-300/70 ring-1 ring-red-400/18">'+cross()+'</span>';
+
+document.getElementById('cmp-body').innerHTML = CMP.map(([l,a,an,b,bn])=>
+  '<tr class="border-t border-white/6 transition-colors hover:bg-white/[.018]"><th scope="row" class="px-6 py-4 text-[.9rem] font-medium text-white/70">'+l+'</th>'
+  +'<td class="border-l border-white/8 px-6 py-4"><div class="flex items-center gap-3">'+mark(a)+'<span class="text-[.86rem] text-white/40">'+an+'</span></div></td>'
+  +'<td class="border-l border-brand-400/20 bg-brand-600/[.045] px-6 py-4"><div class="flex items-center gap-3">'+mark(b)+'<span class="text-[.86rem] text-white/70">'+bn+'</span></div></td></tr>').join('');
+
+document.getElementById('cmp-stack').innerHTML =
+  '<div class="reveal rounded-3xl border border-white/8 bg-white/[.015] p-6"><h3 class="text-[1.05rem] font-semibold text-white/55">Traditional Marketing Agency</h3><p class="mt-1 text-[.78rem] text-white/30">Launch ads &middot; send leads &middot; done</p><ul class="mt-5 space-y-3">'
+  + CMP.map(([l,a,an])=>'<li class="flex items-start gap-3">'+mark(a)+'<span class="min-w-0"><span class="block text-[.88rem] font-medium text-white/65">'+l+'</span><span class="mt-0.5 block text-[.8rem] text-white/35">'+an+'</span></span></li>').join('')
+  + '</ul></div>'
+  + '<div class="reveal rounded-3xl border border-brand-400/22 bg-gradient-to-b from-brand-600/12 to-transparent p-6" style="transition-delay:80ms"><h3 class="text-[1.05rem] font-semibold">The 60-Second Listing Engine</h3><p class="mt-1 text-[.78rem] text-brand-300/80">Owned end to end, through the held appointment</p><ul class="mt-5 space-y-3">'
+  + CMP.map(([l,a,an,b,bn])=>'<li class="flex items-start gap-3">'+mark(b)+'<span class="min-w-0"><span class="block text-[.88rem] font-medium text-white/85">'+l+'</span><span class="mt-0.5 block text-[.8rem] text-white/50">'+bn+'</span></span></li>').join('')
+  + '</ul></div>';
+
+document.getElementById('pillars').innerHTML = PILLARS.map(([n,t,b],i)=>
+  '<li class="reveal glass card-spot h-full rounded-3xl p-7 sm:p-8" style="transition-delay:'+((i%2)*80)+'ms"><span class="font-display text-[.8rem] font-bold tracking-[.2em] text-brand-400/60">'+n+'</span><h3 class="mt-3 font-display text-[1.25rem] leading-tight font-semibold sm:text-[1.4rem]">'+t+'</h3><p class="mt-3.5 text-[.9rem] leading-relaxed text-white/50">'+b+'</p></li>').join('');
+
+document.getElementById('slider-track').innerHTML = SLOTS.map(([name,status])=>{
+  const open = status==='Open';
+  return '<div class="w-full shrink-0 px-0.5"><div class="glass relative overflow-hidden rounded-3xl p-8 sm:p-12"><div aria-hidden="true" class="pointer-events-none absolute inset-4 rounded-2xl border border-dashed border-white/10"></div><div class="relative flex flex-col items-center text-center">'
+  +'<span class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[.68rem] font-semibold tracking-[.14em] uppercase '+(open?'bg-emerald-400/12 text-emerald-300 ring-1 ring-emerald-400/22':'bg-white/6 text-white/45 ring-1 ring-white/10')+'"><span class="relative flex h-1.5 w-1.5"><span class="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full '+(open?'bg-emerald-400 text-emerald-400':'bg-white/50 text-white/40')+'"></span></span>'+(open?'Slot open':'Reserved')+'</span>'
+  +'<h3 class="font-display mt-6 text-[1.6rem] font-semibold text-white/85 sm:text-[2.1rem]">'+name+'</h3>'
+  +'<p class="mt-2.5 text-[.9rem] text-white/40">Full build &middot; Meta ads + follow-up engine</p>'
+  +'<dl class="mt-8 grid w-full max-w-lg grid-cols-3 gap-3">'+['Leads / mo','Cost per lead','Held appts / mo'].map(l=>'<div class="rounded-2xl border border-white/8 bg-white/[.02] px-3 py-4"><dd class="font-display text-[1.5rem] font-bold text-white/12 sm:text-[1.9rem]">&mdash;&mdash;</dd><dt class="mt-1.5 text-[.66rem] leading-snug text-white/35">'+l+'</dt></div>').join('')+'</dl>'
+  +'<p class="mt-7 max-w-md text-[.85rem] leading-relaxed text-white/35">Results published at day 90. Real name, real screenshots from the ad account, and permission on file &mdash; or this stays blank.</p>'
+  +'</div></div></div>';
+}).join('');
+
+let slide = 0;
+const track = document.getElementById('slider-track');
+const dots = document.getElementById('slider-dots');
+const renderDots = () => { dots.innerHTML = SLOTS.map((s,i)=>'<button type="button" data-i="'+i+'" aria-label="Go to '+s[0]+'" class="h-1.5 rounded-full transition-all '+(i===slide?'w-7 bg-brand-400':'w-1.5 bg-white/20 hover:bg-white/40')+'"></button>').join(''); };
+const goTo = i => { slide = (i+SLOTS.length)%SLOTS.length; track.style.transform = 'translateX(-'+(slide*100)+'%)'; renderDots(); };
+renderDots();
+document.getElementById('slide-prev').onclick = () => goTo(slide-1);
+document.getElementById('slide-next').onclick = () => goTo(slide+1);
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.i); });
+
+document.getElementById('criteria').innerHTML = CRIT.map(([n,t,b],i)=>
+  '<li class="reveal glass-soft card-spot group h-full rounded-2xl p-5 sm:p-6" style="transition-delay:'+(i*70)+'ms"><div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-400/12 text-emerald-300 ring-1 ring-emerald-400/20 transition-transform group-hover:scale-110">'+tick('h-3.5 w-3.5')+'</span><span class="font-display text-[.72rem] font-bold tracking-[.18em] text-white/25">'+n+'</span></div><h3 class="mt-4 text-[.95rem] leading-snug font-semibold">'+t+'</h3><p class="mt-2 text-[.82rem] leading-relaxed text-white/45">'+b+'</p></li>').join('');
+
+document.getElementById('process-steps').innerHTML = PROC.map(([d,w,t,ic,b],i)=>
+  '<li class="reveal relative" style="transition-delay:'+(i*90)+'ms"><div class="flex gap-5 lg:block"><div class="relative z-10 shrink-0"><span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-navy-700 to-navy-900 text-brand-300 ring-1 ring-brand-400/25 shadow-[0_10px_28px_-10px_rgba(47,107,255,.7)] lg:h-14 lg:w-14">'+svg(ic,'h-5 w-5 lg:h-6 lg:w-6')+'</span></div><div class="min-w-0 flex-1 lg:mt-6"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-brand-500/12 px-2.5 py-1 text-[.66rem] font-semibold tracking-[.1em] text-brand-300 uppercase ring-1 ring-brand-400/15">'+d+'</span><span class="text-[.7rem] text-white/35">'+w+'</span></div><h3 class="mt-3 font-display text-[1.12rem] leading-snug font-semibold lg:text-[1.2rem]">'+t+'</h3><p class="mt-2.5 text-[.87rem] leading-relaxed text-white/45">'+b+'</p></div></div></li>').join('');
+
+document.getElementById('price-rows').innerHTML = PRICE.map(([item,cost,note])=>
+  '<tr class="border-b border-white/6 last:border-0"><th scope="row" class="px-6 py-4 align-top sm:px-8"><span class="block text-[.95rem] font-medium text-white/80">'+item+'</span><span class="mt-1 block text-[.78rem] leading-snug text-white/40">'+note+'</span></th><td class="px-6 py-4 text-right align-top whitespace-nowrap sm:px-8"><span class="font-display text-[1.2rem] font-bold tabular-nums sm:text-[1.35rem]">'+cost+'</span></td></tr>').join('');
+
+document.getElementById('guarantees').innerHTML = GUAR.map(([t,b],i)=>
+  '<li class="reveal glass card-spot group h-full rounded-3xl p-6 sm:p-7" style="transition-delay:'+((i%2)*80)+'ms"><div class="flex items-start gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20 transition-transform group-hover:scale-110">'+svg('shield')+'</span><div><h3 class="font-display text-[1.1rem] leading-snug font-semibold">'+t+'</h3><p class="mt-2.5 text-[.89rem] leading-relaxed text-white/50">'+b+'</p></div></div></li>').join('');
+
+document.getElementById('faq-list').innerHTML = FAQ.map(([q,a],i)=>
+  '<li class="reveal list-none" style="transition-delay:'+(Math.min(i,5)*45)+'ms"><div class="faq-item glass-soft overflow-hidden rounded-2xl transition-colors'+(i===0?' border-brand-400/22 bg-white/[.05]':'')+'"><h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-7 sm:py-6" aria-expanded="'+(i===0)+'" aria-controls="fp'+i+'"><span class="faq-q text-[.98rem] leading-snug font-semibold sm:text-[1.08rem] '+(i===0?'text-white':'text-white/80')+'">'+q+'</span><span aria-hidden="true" class="faq-ic flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-500 '+(i===0?'rotate-45 bg-brand-500/20 text-brand-300':'bg-white/6 text-white/45')+'"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4.5v11M4.5 10h11"/></svg></span></button></h3><div id="fp'+i+'" class="acc-panel" data-open="'+(i===0)+'"><div><p class="px-5 pb-6 text-[.92rem] leading-relaxed text-white/55 sm:px-7 sm:pb-7 sm:text-[.98rem]">'+a+'</p></div></div></div></li>').join('');
+
+document.querySelectorAll('.faq-btn').forEach(btn => btn.addEventListener('click', () => {
+  const item = btn.closest('.faq-item');
+  const panel = item.querySelector('.acc-panel');
+  const wasOpen = panel.dataset.open === 'true';
+  document.querySelectorAll('.faq-item').forEach(other => {
+    other.querySelector('.acc-panel').dataset.open = 'false';
+    other.querySelector('.faq-btn').setAttribute('aria-expanded','false');
+    other.classList.remove('border-brand-400/22','bg-white/[.05]');
+    other.querySelector('.faq-q').classList.replace('text-white','text-white/80');
+    other.querySelector('.faq-ic').className = 'faq-ic flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-500 bg-white/6 text-white/45';
+  });
+  if (!wasOpen) {
+    panel.dataset.open = 'true';
+    btn.setAttribute('aria-expanded','true');
+    item.classList.add('border-brand-400/22','bg-white/[.05]');
+    item.querySelector('.faq-q').classList.replace('text-white/80','text-white');
+    item.querySelector('.faq-ic').className = 'faq-ic flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-500 rotate-45 bg-brand-500/20 text-brand-300';
+  }
+}));
+
+document.getElementById('final-badges').innerHTML = ['No obligation','Free funnel audit','Personalised strategy','You keep the findings either way'].map(b=>
+  '<li class="flex items-center gap-2"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">'+tick()+'</span><span class="text-[.88rem] font-medium text-white/70">'+b+'</span></li>').join('');
+
+/* ---------- BEHAVIOUR ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!('IntersectionObserver' in window)) {
+  document.querySelectorAll('.reveal').forEach(el => el.dataset.visible = 'true');
+} else {
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.dataset.visible='true'; io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+const easeOut = t => 1-Math.pow(1-t,3);
+const cio = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target, to = +el.dataset.to;
+    cio.unobserve(el);
+    if (reduce) { el.textContent = to; return; }
+    const start = performance.now(), dur = 1400;
+    const step = now => { const p = Math.min((now-start)/dur,1); el.textContent = Math.round(to*easeOut(p)); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+},{threshold:.4});
+document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
+
+const nav = document.getElementById('nav'), navbar = document.getElementById('navbar'), sticky = document.getElementById('sticky');
+/* PERF: docHeight is cached. Reading scrollHeight inside the scroll handler
+   forces a synchronous layout every scroll event. rAF coalesces the work. */
+let docHeight = document.documentElement.scrollHeight;
+let ticking = false;
+const update = () => {
+  ticking = false;
+  const y = window.scrollY;
+  if (y > 24) { nav.classList.replace('py-4','py-2.5'); navbar.classList.add('glass','glass-blur','shadow-[0_16px_50px_-24px_rgba(0,0,0,.95)]'); navbar.classList.remove('border-transparent'); }
+  else { nav.classList.replace('py-2.5','py-4'); navbar.classList.remove('glass','glass-blur','shadow-[0_16px_50px_-24px_rgba(0,0,0,.95)]'); navbar.classList.add('border-transparent'); }
+  const nearBottom = y + innerHeight > docHeight - 1100;
+  if (y > 900 && !nearBottom) sticky.className = sticky.className.replace('pointer-events-none ','').replace('translate-y-6','translate-y-0').replace('opacity-0','opacity-100');
+  else if (!sticky.className.includes('pointer-events-none')) sticky.className = 'pointer-events-none ' + sticky.className.replace('translate-y-0','translate-y-6').replace('opacity-100','opacity-0');
+};
+const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(update); };
+update();
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', () => { docHeight = document.documentElement.scrollHeight; onScroll(); }, {passive:true});
+
+const mb = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
+mb.addEventListener('click', () => {
+  const open = mm.hidden;
+  mm.hidden = !open;
+  mb.setAttribute('aria-expanded', String(open));
+  mb.innerHTML = open
+    ? '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+    : '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>';
+});
+mm.addEventListener('click', e => { if (e.target.closest('a')) { mm.hidden = true; mb.setAttribute('aria-expanded','false'); } });
+</script>
+</body>
+</html>
